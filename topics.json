@@ -1,0 +1,52 @@
+{
+  "niches": [
+    {
+      "id": "science_facts",
+      "name": "حقائق علمية مذهلة",
+      "search_query": "space universe science",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
+    },
+    {
+      "id": "psychology",
+      "name": "أسرار علم النفس",
+      "search_query": "mind brain thinking",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
+    },
+    {
+      "id": "history",
+      "name": "قصص تاريخية غريبة",
+      "search_query": "ancient history architecture",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
+    },
+    {
+      "id": "tech_ai",
+      "name": "مستقبل التكنولوجيا والذكاء الاصطناعي",
+      "search_query": "technology future abstract",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
+    },
+    {
+      "id": "motivation",
+      "name": "تطوير الذات والتحفيز",
+      "search_query": "success mountain sunrise",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
+    },
+    {
+      "id": "riddles",
+      "name": "ألغاز واختبارات ذكاء",
+      "search_query": "puzzle mystery dark",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
+    }
+  ]
+}
