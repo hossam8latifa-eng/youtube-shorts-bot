@@ -13,7 +13,7 @@ import edge_tts
 import requests
 from bidi.algorithm import get_display
 from google import genai
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 
 TOPICS_FILE = "topics.json"
 OUTPUT_VIDEO = "output.mp4"
@@ -184,11 +184,29 @@ def find_arabic_font():
 _RESHAPER = arabic_reshaper.ArabicReshaper(
     configuration={"delete_harakat": True, "support_ligatures": True}
 )
+HAS_RAQM = features.check("raqm")
 
 
 def shape_arabic(text):
+    # If Pillow has libraqm (e.g. Ubuntu GitHub Actions), HarfBuzz/FriBidi handles RTL + shaping natively.
+    # Applying arabic_reshaper + get_display on top of raqm causes double-reversal and disconnected letters!
+    if HAS_RAQM:
+        return text
     reshaped = _RESHAPER.reshape(text)
     return get_display(reshaped)
+
+
+def arabic_textbbox(draw, text, font):
+    if HAS_RAQM:
+        return draw.textbbox((0, 0), text, font=font, direction="rtl", language="ar")
+    return draw.textbbox((0, 0), text, font=font)
+
+
+def draw_arabic_text(draw, xy, text, font, fill):
+    if HAS_RAQM:
+        draw.text(xy, text, font=font, fill=fill, direction="rtl", language="ar")
+    else:
+        draw.text(xy, text, font=font, fill=fill)
 
 
 def wrap_arabic_lines(text, font, draw, max_width):
@@ -198,7 +216,7 @@ def wrap_arabic_lines(text, font, draw, max_width):
     for word in words:
         candidate = " ".join(current + [word])
         shaped = shape_arabic(candidate)
-        bbox = draw.textbbox((0, 0), shaped, font=font)
+        bbox = arabic_textbbox(draw, shaped, font)
         if (bbox[2] - bbox[0]) <= max_width or not current:
             current.append(word)
         else:
@@ -236,27 +254,33 @@ def generate_script_with_gemini(niche_name):
 
     client = genai.Client(api_key=api_key)
     prompt = f"""
-أنت خبير نمو قنوات YouTube Shorts (Retention Architect) تصنع فيديوهات عربية فيروسية بمعدل إكمال مشاهدة يفوق 100%.
-المطلوب: أنشئ سكريبت شديد الإثارة ومكثّفاً جداً (28 إلى 38 ثانية فقط، إيقاع سريع بلا أي حشو) في مجال: "{niche_name}".
+أنت كاتب ومخرج محتوى وثائقي قصير (YouTube Shorts) باللغة العربية، تجمع بين الدقة العلمية والتاريخية الصارمة وأسلوب السرد المشوّق.
+المطلوب: أنشئ سكريبت مشوقاً وسريع الإيقاع (28 إلى 38 ثانية فقط) في مجال: "{niche_name}".
+
+قواعد الدقة والمصداقية (إلزامية 100%):
+- يجب أن تكون جميع المعلومات والأرقام والتواريخ والأسماء والأماكن حقيقية وموثوقة علمياً أو تاريخياً 100%.
+- يُمنع منعاً باتاً اختلاق قصص خيالية أو جزر وهمية أو مبالغات غير علمية أو نسب معلومات خاطئة للعلماء أو التاريخ.
+- اصنع الإثارة والتشويق من حقائق مدهشة حقيقية فقط (مثل: ظواهر فيزيائية حقيقية، أحداث تاريخية موثقة، أو اكتشافات أثرية فعلية).
+
 قسّم الفيديو إلى 6 مشاهد متتابعة مصمّمة لإبقاء المشاهد حتى آخر ثانية (scenes):
-- المشهد 1 (الخطاف والوعد - Open Loop): ابدأ بصدمة سريعة + وعد غامض بأن الصدمة الكبرى في النهاية (مثل: لا تتجاوز هذا الفيديو قبل أن تعرف النهاية... / اكتشاف مرعب أخفوه لسنوات...).
-- المشهد 2 (التشويق السريع): حقيقة مذهلة تمهّد للسر دون كشفه.
-- المشهد 3 (إعادة الخطاف - Mid-Video Re-Hook): قبل أن يملّ المشاهد، استخدم عبارة ترفع الفضول (مثل: لكن ما لا يصدقه أحد... / وهنا تبدأ الكارثة الحقيقية...).
-- المشهد 4 (التصعيد نحو الذروة): أضف تفصيلاً مثيراً يقرّبنا من الحقيقة.
-- المشهد 5 (المفاجأة الكبرى - Payoff/Twist): اكشف أخيراً السر الصادم الذي وعدت به في المشهد الأول!
-- المشهد 6 (خاتمة سريعة تفتح النقاش + Loop): سؤال قصير جداً يثير التعليقات مع دعوة خاطفة للاشتراك (أقل من 12 كلمة).
+- المشهد 1 (الخطاف والوعد - Open Loop): ابدأ بحقيقة حقيقية مدهشة تثير الفضول في أول 3 ثوانٍ دون كشف تفسيرها الكامل بعد.
+- المشهد 2 (البداية): قدّم خلفية الحقيقة أو الحدث بدقة وبأسلوب قصصي جذاب.
+- المشهد 3 (إعادة الخطاف - Mid-Video Re-Hook): أضف تفصيلاً حقيقياً غير متوقع يرفع الفضول (مثل: لكن الجزء الأغرب لم يأتِ بعد...).
+- المشهد 4 (التصعيد): اشرح السبب العلمي أو التاريخي الفعلي الذي يقرّبنا من الحل.
+- المشهد 5 (الخلاصة المدهشة - Payoff): اكشف التفسير الكامل أو النتيجة الحقيقية الموثقة.
+- المشهد 6 (خاتمة سريعة): سؤال ذكي يفتح النقاش في التعليقات مع دعوة سريعة للاشتراك (أقل من 12 كلمة).
 
 لكل مشهد أعد 3 حقول:
-1. "narration": نص التعليق الصوتي بالعربية الفصحى القوية مع التشكيل الكامل والدقيق (فتحة، ضمة، كسرة، سكون، شدة، تنوين) على جميع الكلمات وأواخرها، مع علامات الترقيم (، . ؟ !). يُمنع وضع أرقام أو حروف إنجليزية أو إيموجي أو أقواس داخل "narration" (اكتب الأرقام بالحروف المشكولة).
-2. "caption": جملة قصيرة وحماسية جداً للقراءة الخاطفة (4 إلى 8 كلمات فقط، بدون تشكيل وبدون إيموجي).
+1. "narration": نص التعليق الصوتي بالعربية الفصحى السليمة مع التشكيل الكامل والدقيق (فتحة، ضمة، كسرة، سكون، شدة، تنوين) على جميع الكلمات وأواخرها، مع علامات الترقيم (، . ؟ !). يُمنع وضع أرقام أو حروف إنجليزية أو إيموجي أو أقواس داخل "narration" (اكتب الأرقام بالحروف المشكولة).
+2. "caption": جملة قصيرة وواضحة للقراءة السريعة على الشاشة (4 إلى 8 كلمات فقط، بدون تشكيل وبدون إيموجي).
 3. "visual_query": عبارة بحث إنجليزية دقيقة ومباشرة من كلمتين إلى 3 كلمات تصف فيديو سينمائي حقيقي متوفر على Pixabay (مثل: "galaxy explosion space", "ancient temple fire", "storm lightning ocean").
 
 أعد النتيجة بصيغة JSON فقط بدون أي نص إضافي:
 {{
-  "title": "عنوان مثير وفضولي أقل من 55 حرف مع #Shorts",
-  "hook_badge": "وسم قصير صادم من كلمتين مثل: صدمة تاريخية",
-  "description": "وصف مشوق للفيديو مع هاشتاجات عربية مناسبة و #Shorts",
-  "tags": ["Shorts", "حقائق", "أسرار", "معلومات", "غرائب", "تاريخ"],
+  "title": "عنوان جذاب ودقيق أقل من 55 حرف مع #Shorts",
+  "hook_badge": "وسم قصير من كلمتين مثل: حقيقة علمية",
+  "description": "وصف دقيق ومشوق للفيديو مع هاشتاجات عربية مناسبة و #Shorts",
+  "tags": ["Shorts", "حقائق", "معلومات", "تاريخ", "علوم"],
   "scenes": [
     {{
       "narration": "...",
@@ -515,7 +539,7 @@ def render_subtitle_png(text, font_path, output_path, accent=False):
     line_metrics = []
     for line in lines:
         shaped = shape_arabic(line)
-        bbox = draw.textbbox((0, 0), shaped, font=font)
+        bbox = arabic_textbbox(draw, shaped, font)
         line_metrics.append((shaped, bbox[0], bbox[1], bbox[2] - bbox[0], bbox[3] - bbox[1]))
 
     pad_x = 48
@@ -543,8 +567,8 @@ def render_subtitle_png(text, font_path, output_path, accent=False):
     for shaped, bx0, by0, lw, lh in line_metrics:
         tx = (WIDTH - lw) // 2 - bx0
         ty = y - by0
-        draw.text((tx + 2, ty + 3), shaped, font=font, fill=(0, 0, 0, 235))
-        draw.text((tx, ty), shaped, font=font, fill=text_color)
+        draw_arabic_text(draw, (tx + 2, ty + 3), shaped, font, (0, 0, 0, 235))
+        draw_arabic_text(draw, (tx, ty), shaped, font, text_color)
         y += lh + line_gap
 
     img.save(output_path)
@@ -556,7 +580,7 @@ def render_hook_banner_png(hook_badge, font_path, output_path, bg_color=(220, 38
     font = ImageFont.truetype(font_path, 44) if font_path else ImageFont.load_default()
 
     shaped = shape_arabic(hook_badge)
-    bbox = draw.textbbox((0, 0), shaped, font=font)
+    bbox = arabic_textbbox(draw, shaped, font)
     tw = bbox[2] - bbox[0]
     th = bbox[3] - bbox[1]
 
@@ -572,7 +596,7 @@ def render_hook_banner_png(hook_badge, font_path, output_path, bg_color=(220, 38
         outline=(255, 255, 255, 200),
         width=3,
     )
-    draw.text(((WIDTH - tw) // 2 - bbox[0], y0 + pad_y - bbox[1]), shaped, font=font, fill=text_color)
+    draw_arabic_text(draw, ((WIDTH - tw) // 2 - bbox[0], y0 + pad_y - bbox[1]), shaped, font, text_color)
     img.save(output_path)
 
 
@@ -618,7 +642,7 @@ def render_subscribe_cta_png(font_path, output_path):
 
     label = "اشترك في القناة للمزيد من القصص والحقائق!"
     shaped = shape_arabic(label)
-    bbox = draw.textbbox((0, 0), shaped, font=font)
+    bbox = arabic_textbbox(draw, shaped, font)
     tw = bbox[2] - bbox[0]
     th = bbox[3] - bbox[1]
 
@@ -634,7 +658,7 @@ def render_subscribe_cta_png(font_path, output_path):
         outline=(255, 255, 255, 210),
         width=3,
     )
-    draw.text(((WIDTH - tw) // 2 - bbox[0], y0 + pad_y - bbox[1]), shaped, font=font, fill=(255, 255, 255, 255))
+    draw_arabic_text(draw, ((WIDTH - tw) // 2 - bbox[0], y0 + pad_y - bbox[1]), shaped, font, (255, 255, 255, 255))
     img.save(output_path)
 
 
