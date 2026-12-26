@@ -82,16 +82,41 @@ def update_analytics(youtube):
     print("[Analytics] Updated views and niche averages.")
 
 
+def sanitize_tags(raw_tags):
+    tags = []
+    total_len = 0
+    for t in raw_tags or []:
+        t = str(t).strip().lstrip("#")
+        if not t or t in tags:
+            continue
+        if total_len + len(t) + 1 > 450:
+            break
+        tags.append(t)
+        total_len += len(t) + 1
+    return tags
+
+
 def upload_video(youtube):
     with open(METADATA_FILE, "r", encoding="utf-8") as f:
         meta = json.load(f)
 
+    title = meta["title"].strip()
+    if "#shorts" not in title.lower():
+        title = f"{title[:90]} #Shorts"
+    description = meta["description"].strip()
+    if "#shorts" not in description.lower():
+        description = f"{description}\n#Shorts"
+
+    tags = sanitize_tags(meta.get("tags") or ["Shorts", "حقائق", "أسرار", "معلومات", "غرائب", meta.get("niche_name", "")])
+
     body = {
         "snippet": {
-            "title": meta["title"],
-            "description": meta["description"],
-            "categoryId": "22",
+            "title": title[:100],
+            "description": description,
+            "tags": tags,
+            "categoryId": "27",
             "defaultLanguage": "ar",
+            "defaultAudioLanguage": "ar",
         },
         "status": {
             "privacyStatus": "public",

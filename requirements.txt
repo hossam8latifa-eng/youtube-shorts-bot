@@ -3,3 +3,6 @@ google-genai
 google-api-python-client
 google-auth-oauthlib
 requests
+pillow
+arabic-reshaper
+python-bidi

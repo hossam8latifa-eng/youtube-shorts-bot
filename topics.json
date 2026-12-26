@@ -1,52 +1,52 @@
 {
   "niches": [
     {
-      "id": "science_facts",
-      "name": "حقائق علمية مذهلة",
-      "search_query": "space universe science",
+      "id": "ancient_mysteries",
+      "name": "أسرار الحضارات القديمة",
+      "search_query": "ancient pyramids ruins mystery",
       "videos_count": 0,
       "total_views": 0,
       "avg_views": 0
     },
     {
-      "id": "psychology",
-      "name": "أسرار علم النفس",
-      "search_query": "mind brain thinking",
+      "id": "unsolved_history",
+      "name": "ألغاز تاريخية لم تُحل",
+      "search_query": "ancient map mystery history",
       "videos_count": 0,
       "total_views": 0,
       "avg_views": 0
     },
     {
-      "id": "history",
-      "name": "قصص تاريخية غريبة",
-      "search_query": "ancient history architecture",
-      "videos_count": 1,
-      "total_views": 4,
-      "avg_views": 4.0
-    },
-    {
-      "id": "tech_ai",
-      "name": "مستقبل التكنولوجيا والذكاء الاصطناعي",
-      "search_query": "technology future abstract",
+      "id": "world_wonders",
+      "name": "غرائب وعجائب العالم",
+      "search_query": "world wonders nature architecture",
       "videos_count": 0,
       "total_views": 0,
       "avg_views": 0
     },
     {
-      "id": "motivation",
-      "name": "تطوير الذات والتحفيز",
-      "search_query": "success mountain sunrise",
-      "videos_count": 1,
-      "total_views": 2,
-      "avg_views": 2.0
+      "id": "great_battles",
+      "name": "قصص قادة ومعارك غيرت التاريخ",
+      "search_query": "medieval knight castle battle",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
     },
     {
-      "id": "riddles",
-      "name": "ألغاز واختبارات ذكاء",
-      "search_query": "puzzle mystery dark",
-      "videos_count": 1,
-      "total_views": 11,
-      "avg_views": 11.0
+      "id": "archaeology",
+      "name": "اكتشافات أثرية غامضة",
+      "search_query": "archaeology excavation artifact",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
+    },
+    {
+      "id": "science_universe",
+      "name": "حقائق علمية وكونية مذهلة",
+      "search_query": "space galaxy cosmos stars",
+      "videos_count": 0,
+      "total_views": 0,
+      "avg_views": 0
     }
   ]
 }
