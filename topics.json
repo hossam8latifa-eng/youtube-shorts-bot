@@ -20,9 +20,9 @@
       "id": "history",
       "name": "قصص تاريخية غريبة",
       "search_query": "ancient history architecture",
-      "videos_count": 0,
-      "total_views": 0,
-      "avg_views": 0
+      "videos_count": 1,
+      "total_views": 4,
+      "avg_views": 4.0
     },
     {
       "id": "tech_ai",
@@ -37,16 +37,16 @@
       "name": "تطوير الذات والتحفيز",
       "search_query": "success mountain sunrise",
       "videos_count": 1,
-      "total_views": 1,
-      "avg_views": 1.0
+      "total_views": 2,
+      "avg_views": 2.0
     },
     {
       "id": "riddles",
       "name": "ألغاز واختبارات ذكاء",
       "search_query": "puzzle mystery dark",
       "videos_count": 1,
-      "total_views": 10,
-      "avg_views": 10.0
+      "total_views": 11,
+      "avg_views": 11.0
     }
   ]
 }
