@@ -2,8 +2,8 @@ name: Daily YouTube Shorts Auto-Publisher
 
 on:
   schedule:
-    # Runs every day at 15:00 UTC (18:00 Mecca time)
-    - cron: '0 15 * * *'
+    # Runs TWICE daily at peak Arabic hours: 12:00 UTC (15:00 Mecca) and 18:00 UTC (21:00 Mecca)
+    - cron: '0 12,18 * * *'
   workflow_dispatch: # Allows manual trigger anytime from GitHub UI
 
 permissions:
@@ -22,8 +22,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg and Arabic Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fontconfig fonts-hosny-amiri fonts-noto-core
+          sudo fc-cache -fv > /dev/null
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
@@ -36,12 +39,15 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python youtube_manager.py
 
-      - name: Generate Short video
+      - name: Generate high-retention Short video
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
         run: python generate_short.py
+
+      - name: Verify generated video exists
+        run: ls -lh output.mp4 metadata.json
 
       - name: Upload Short to YouTube
         env:
