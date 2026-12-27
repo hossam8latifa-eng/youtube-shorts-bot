@@ -37,16 +37,16 @@
       "name": "اكتشافات أثرية غامضة",
       "search_query": "archaeology excavation artifact",
       "videos_count": 1,
-      "total_views": 3,
-      "avg_views": 3.0
+      "total_views": 4,
+      "avg_views": 4.0
     },
     {
       "id": "science_universe",
       "name": "حقائق علمية وكونية مذهلة",
       "search_query": "space galaxy cosmos stars",
-      "videos_count": 0,
-      "total_views": 0,
-      "avg_views": 0
+      "videos_count": 1,
+      "total_views": 4,
+      "avg_views": 4.0
     }
   ]
 }
