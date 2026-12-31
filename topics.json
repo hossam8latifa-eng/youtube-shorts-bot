@@ -5,16 +5,16 @@
       "name": "أسرار الحضارات القديمة",
       "search_query": "ancient pyramids ruins mystery",
       "videos_count": 2,
-      "total_views": 6,
-      "avg_views": 3.0
+      "total_views": 10,
+      "avg_views": 5.0
     },
     {
       "id": "unsolved_history",
       "name": "ألغاز تاريخية لم تُحل",
       "search_query": "ancient map mystery history",
       "videos_count": 2,
-      "total_views": 4,
-      "avg_views": 2.0
+      "total_views": 8,
+      "avg_views": 4.0
     },
     {
       "id": "world_wonders",
@@ -37,16 +37,16 @@
       "name": "اكتشافات أثرية غامضة",
       "search_query": "archaeology excavation artifact",
       "videos_count": 3,
-      "total_views": 10,
-      "avg_views": 3.33
+      "total_views": 14,
+      "avg_views": 4.67
     },
     {
       "id": "science_universe",
       "name": "حقائق علمية وكونية مذهلة",
       "search_query": "space galaxy cosmos stars",
-      "videos_count": 1,
-      "total_views": 5,
-      "avg_views": 5.0
+      "videos_count": 2,
+      "total_views": 8,
+      "avg_views": 4.0
     }
   ]
 }
