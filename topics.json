@@ -5,8 +5,8 @@
       "name": "أسرار الحضارات القديمة",
       "search_query": "ancient pyramids ruins mystery",
       "videos_count": 2,
-      "total_views": 10,
-      "avg_views": 5.0
+      "total_views": 8,
+      "avg_views": 4.0
     },
     {
       "id": "unsolved_history",
@@ -36,17 +36,17 @@
       "id": "archaeology",
       "name": "اكتشافات أثرية غامضة",
       "search_query": "archaeology excavation artifact",
-      "videos_count": 3,
+      "videos_count": 4,
       "total_views": 14,
-      "avg_views": 4.67
+      "avg_views": 3.5
     },
     {
       "id": "science_universe",
       "name": "حقائق علمية وكونية مذهلة",
       "search_query": "space galaxy cosmos stars",
       "videos_count": 2,
-      "total_views": 8,
-      "avg_views": 4.0
+      "total_views": 7,
+      "avg_views": 3.5
     }
   ]
 }
