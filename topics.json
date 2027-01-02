@@ -12,9 +12,9 @@
       "id": "unsolved_history",
       "name": "ألغاز تاريخية لم تُحل",
       "search_query": "ancient map mystery history",
-      "videos_count": 2,
-      "total_views": 9,
-      "avg_views": 4.5
+      "videos_count": 3,
+      "total_views": 377,
+      "avg_views": 125.67
     },
     {
       "id": "world_wonders",
@@ -37,16 +37,16 @@
       "name": "اكتشافات أثرية غامضة",
       "search_query": "archaeology excavation artifact",
       "videos_count": 5,
-      "total_views": 262,
-      "avg_views": 52.4
+      "total_views": 923,
+      "avg_views": 184.6
     },
     {
       "id": "science_universe",
       "name": "حقائق علمية وكونية مذهلة",
       "search_query": "space galaxy cosmos stars",
       "videos_count": 3,
-      "total_views": 82,
-      "avg_views": 27.33
+      "total_views": 142,
+      "avg_views": 47.33
     }
   ]
 }
